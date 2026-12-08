@@ -13,4 +13,9 @@
 // selection bases were the wrong fit: the first forces a switch (Relocate's
 // per-app state is three-way, not a boolean) and the second forces a checkmark.
 @interface RLCAppListController : ATLApplicationListSubcontrollerController
+// Pushes one app's settings page without a row having been tapped.
+//
+// Exists so a deep link can land on the page for a named app instead of dropping
+// the reader into a list of several hundred and leaving them to find it.
+- (void)openSettingsForApplication:(NSString *)bundleIdentifier;
 @end

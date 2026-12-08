@@ -28,4 +28,7 @@
   "APP_INFO" = "Set a position for one app only. Takes priority over the default position, and works even when that is off.";
   "SECTION_CONFIGURED" = "Configured";
   "UPSTREAM_REPO" = "Upstream repository";
+  "QUICK_ACTION" = "3D Touch";
+  "QUICK_ACTION_ENABLED" = "Enable";
+  "QUICK_ACTION_INFO" = "Long-press an app icon for a shortcut to its location page.";
 }

@@ -6,6 +6,8 @@
 @interface RLCAppListController ()
 // Fingerprint of the per-app modes as they were when the list was last built.
 @property (nonatomic, copy) NSString *rlcBuiltFingerprint;
+// App named by a deep link, opened once the list is on screen.
+@property (nonatomic, copy) NSString *rlcPendingApplication;
 @end
 
 @implementation RLCAppListController
@@ -244,6 +246,34 @@ static NSString *const kRLCConfiguredBucket = @"0configured";
         case 2:  return RLCLocalized(@"MODE_USE_REAL");
         default: return RLCLocalized(@"MODE_DEFAULT");
     }
+}
+
+
+#pragma mark - Deep link
+
+// Opens one app's page from a deep link.
+//
+// Runs once the list has appeared, not when the link arrives: the controller is
+// pushed by the framework and a second push during the same transition is dropped.
+// Also guarded by a flag, because -viewDidAppear: fires again after the pushed page
+// is popped, and without it the page would reopen every time.
+- (void)openSettingsForApplication:(NSString *)bundleIdentifier {
+    self.rlcPendingApplication = [bundleIdentifier copy];
+}
+
+- (void)viewDidAppear:(BOOL)animated {
+    [super viewDidAppear:animated];
+
+    NSString *pending = self.rlcPendingApplication;
+    if (!pending.length) return;
+    self.rlcPendingApplication = nil;
+
+    // The rows may still be building on a large list; the page only needs the
+    // identifier, so this does not wait for them.
+    [RLCAppSettingsController setNextApplicationID:pending];
+
+    RLCAppSettingsController *page = [[RLCAppSettingsController alloc] init];
+    [self pushController:page animate:YES];
 }
 
 @end

@@ -21,4 +21,7 @@
   "APP_INFO" = "只對單一 App 生效，優先順序高於預設位置，且預設位置關閉時依然有效。";
   "SECTION_CONFIGURED" = "已設定";
   "UPSTREAM_REPO" = "原專案倉庫";
+  "QUICK_ACTION" = "3D Touch";
+  "QUICK_ACTION_ENABLED" = "啟用";
+  "QUICK_ACTION_INFO" = "長按 App 圖示，快速跳轉到該應用的位置設定頁。";
 }

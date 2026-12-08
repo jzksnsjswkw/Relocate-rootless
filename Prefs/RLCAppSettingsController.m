@@ -54,18 +54,32 @@ static NSString *gRLCPendingBundleIdentifier = nil;
             }
         }
 
-        NSString *title = [self.specifier name];
-        if (!title.length && bundle.length) {
-            LSApplicationProxy *proxy =
-                [LSApplicationProxy applicationProxyForIdentifier:bundle];
-            title = [proxy atl_nameToDisplay] ?: bundle;
-        }
-        if (title.length) {
-            self.title = title;
-            self.navigationItem.title = title;
-        }
     }
     return _specifiers;
+}
+
+// The title is set here rather than from -specifiers.
+//
+// -specifiers is built lazily, the first time the table asks for rows — which can
+// be mid-transition. Assigning navigationItem.title at that moment put the app's
+// name on whichever controller the navigation bar happened to be showing: the pane
+// underneath ended up titled with the app's name, and this page ended up with none.
+//
+// -viewDidLoad runs once, after the controller exists and before it is drawn.
+- (void)viewDidLoad {
+    [super viewDidLoad];
+
+    NSString *bundle = [self rlc_bundleIdentifier];
+    NSString *title = [self.specifier name];
+    if (!title.length && bundle.length) {
+        LSApplicationProxy *proxy =
+            [LSApplicationProxy applicationProxyForIdentifier:bundle];
+        title = [proxy atl_nameToDisplay] ?: bundle;
+    }
+    if (title.length) {
+        self.title = title;
+        self.navigationItem.title = title;
+    }
 }
 
 // AltList's subcontroller path: expected, but no longer depended upon.

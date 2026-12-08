@@ -141,6 +141,28 @@
 		<dict>
 			<key>cell</key>
 			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>QUICK_ACTION_INFO</string>
+			<key>label</key>
+			<string>QUICK_ACTION</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.jzksnsjswkw.relocate/ReloadPrefs</string>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.jzksnsjswkw.relocate</string>
+			<key>key</key>
+			<string>QuickActionEnabled</string>
+			<key>label</key>
+			<string>QUICK_ACTION_ENABLED</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
 			<key>isStaticText</key>
 			<true/>
 			<key>label</key>

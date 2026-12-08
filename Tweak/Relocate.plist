@@ -5,6 +5,11 @@
 		// executable check in %ctor, which returns before any hook is installed.
 		// Substrate's filter has no exclusion list, and dropping the Classes key
 		// would mean enumerating every target app by bundle id.
+		// SpringBoard is named by bundle: it links no CLLocationManager, and the
+		// only thing wanted there is the icon menu.
+		Bundles = (
+			"com.apple.springboard"
+		);
 		Classes = (
 			"CLLocationManager",
 			"CLLocationManagerDelegate"

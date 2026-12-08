@@ -2,6 +2,7 @@
 #import "Tweak.h"
 #import "RLCLocationManagerDelegate.h"
 #import "RLCAnalogStickWindow.h"
+#import "RLCQuickAction.h"
 #import <roothide.h>
 
 // Doubles as the "is this tweak actually installed properly" check. The package
@@ -626,7 +627,12 @@ static void rlc_apply_preferences(void) {
                         || [processName isEqualToString:@"MessagesNotificationViewService"]
                      // || [executablePath rangeOfString:@".appex/"].location != NSNotFound -- commented out to fix weather widget
                         || !rlc_installed();
-            if (!isFileProvider && isApplication && !skip && rlc_installed()) {
+            // SpringBoard lives in /System, not /Application, so the isApplication
+            // test above rejects it before anything else can run — yet it is the
+            // one process the icon menu needs.
+            BOOL isSpringBoard = [processName isEqualToString:@"SpringBoard"];
+
+            if (!isFileProvider && (isApplication || isSpringBoard) && !skip && rlc_installed()) {
                 shouldLoad = !dpkgInvalid;
             }
         }
@@ -638,6 +644,19 @@ static void rlc_apply_preferences(void) {
     }
 
     NSString *processName = [NSProcessInfo processInfo].processName;
+
+    // SpringBoard gets one hook and nothing else.
+    //
+    // It reaches this point only because the filter names it explicitly — it links
+    // no CLLocationManager, has no location of its own, and none of the per-app
+    // machinery below applies to it. The icon menu is the whole reason to be in
+    // this process, so it returns here rather than running through preferences it
+    // would not use.
+    if ([processName isEqualToString:@"SpringBoard"]) {
+        RLC_LOG(@"ctor: SpringBoard - installing icon quick actions");
+        RLCInstallQuickActions();
+        return;
+    }
     if (!shouldLoad) {
         // Daemons that hold a real location, so the cache gets a fix even when no
         // app is running.
